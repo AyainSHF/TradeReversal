@@ -1,0 +1,13 @@
+{
+  "type": "tradereversal:add_item_with_chance",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:archaeology/desert_pyramid"
+    }
+  ],
+  "item": {
+    "id": "tradereversal:trade_reversal_brooch"
+  },
+  "chance": 0.1
+}

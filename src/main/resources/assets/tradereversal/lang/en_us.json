@@ -1,0 +1,8 @@
+{
+  "item.tradereversal.trade_reversal_brooch": "Trade Reversal Brooch",
+  "tooltip.tradereversal.trade_reversal_brooch.effect": "While worn in the body slot, reverses eligible trades with villagers and wandering traders.",
+  "tooltip.tradereversal.trade_reversal_brooch.two_stage": "For two-cost trades, the first output appears first; take it to reveal the second output.",
+  "tooltip.tradereversal.trade_reversal_brooch.no_extra_payment": "Taking the later output costs nothing and does not use the trade again.",
+  "tooltip.tradereversal.trade_reversal_brooch.remove": "Unequip it to restore the normal direction for new trades.",
+  "tooltip.tradereversal.trade_reversal_brooch.nbt": "Reversal uses the server's final trade, including discounts and full item data."
+}

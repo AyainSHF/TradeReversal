@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tradereversal:item/trade_reversal_brooch"
+  }
+}

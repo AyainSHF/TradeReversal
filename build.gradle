@@ -1,0 +1,176 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    // Include resources produced by data generation once that is added.
+    srcDir('src/generated/resources')
+    exclude('**/*.bbmodel')
+    exclude('src/generated/**/.cache')
+}
+
+repositories {
+    // BMCLAPI does not mirror every NeoForged artifact (for example NeoForm Runtime
+    // and the Minecraft dependency BOM). The matching releases and meta repositories
+    // are redirected below, while these ForgeCDN repositories act as fallbacks.
+    maven {
+        name = 'NeoForged Releases - ForgeCDN fallback'
+        url = uri('https://neoforged.forgecdn.net/releases/')
+    }
+    maven {
+        name = 'Curios'
+        url = uri('https://maven.theillusivec4.top/')
+    }
+    maven {
+        name = 'Modrinth'
+        url = uri('https://api.modrinth.com/maven')
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    mavenCentral()
+}
+
+// ModDevGradle adds the NeoForged repositories while applying the plugin, before the
+// repositories block above runs. Rewrite them in place instead of trying to out-order
+// them: NeoForge releases use BMCLAPI, and the small unmirrored metadata BOM uses the
+// ForgeCDN fallback. If BMCLAPI returns 404 for a release artifact, Gradle continues
+// with the ForgeCDN releases fallback declared above.
+repositories.withType(MavenArtifactRepository).configureEach { MavenArtifactRepository repo ->
+    def repoUrl = repo.url
+    if (repoUrl != null && repoUrl.host == 'maven.neoforged.net') {
+        if (repoUrl.path.startsWith('/releases')) {
+            // Use the stable BMCLAPI mirror endpoint directly. The bmclapi2 front door
+            // round-robins between backends, some of which are unreachable here.
+            repo.url = java.net.URI.create('https://mirror.nyist.edu.cn/bmclapi/')
+        } else if (repoUrl.path.startsWith('/mojang-meta')) {
+            repo.url = java.net.URI.create('https://neoforged.forgecdn.net/mojang-meta/')
+        }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            if (project.hasProperty('quickPlayWorld')) {
+                programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlayWorld').toString())
+            }
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // Reserved for data generation. No providers are implemented yet.
+        data {
+            data()
+            programArguments.addAll(
+                '--mod', project.mod_id,
+                '--all',
+                '--output', file('src/generated/resources/').getAbsolutePath(),
+                '--existing', file('src/main/resources/').getAbsolutePath()
+            )
+        }
+
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+configurations {
+    // Development-only mods are on the run classpath but are not published dependencies.
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Compile against Curios' public API only. The full mod is loaded in development
+    // runs and is declared as a required dependency in neoforge.mods.toml.
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation "net.neoforged:testframework:${neo_version}"
+    testCompileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    testRuntimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    // Optional recipe integration: present in development runs only, never embedded.
+    localRuntime 'maven.modrinth:artifacts:13.2.5'
+    testRuntimeOnly 'maven.modrinth:artifacts:13.2.5'
+}
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def replaceProperties = [
+        minecraft_version      : minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version            : neo_version,
+        loader_version_range   : loader_version_range,
+        mod_id                 : mod_id,
+        mod_name               : mod_name,
+        mod_license            : mod_license,
+        mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
