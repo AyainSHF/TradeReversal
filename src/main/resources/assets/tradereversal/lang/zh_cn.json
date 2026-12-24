@@ -1,8 +1,4 @@
 {
-  "item.tradereversal.trade_reversal_brooch": "逆贸胸饰",
-  "tooltip.tradereversal.trade_reversal_brooch.effect": "佩戴于胸饰栏时，反转与村民和流浪商人的可反转交易。",
-  "tooltip.tradereversal.trade_reversal_brooch.two_stage": "双投入交易先交付第一项；取走第一项后，输出栏再显示第二项。",
-  "tooltip.tradereversal.trade_reversal_brooch.no_extra_payment": "取走后续产出无需再次付款，也不会重复消耗交易次数。",
-  "tooltip.tradereversal.trade_reversal_brooch.remove": "取下后，新交易恢复正常方向。",
-  "tooltip.tradereversal.trade_reversal_brooch.nbt": "反转以服务端最终交易为准：折扣和完整物品数据都会保留。"
+  "item.tradereversal.trade_reversal_brooch": "智者之袍",
+  "tooltip.tradereversal.trade_reversal_brooch.description": "反转村民交易内容"
 }

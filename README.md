@@ -1,22 +1,26 @@
-# 逆贸胸饰（Trade Reversal Brooch）
+# 智者之袍（Robe of the Wise）
 
 Minecraft **1.21.1** · **NeoForge** · Java 21 · **Curios API** 胸饰栏
 
-> 当前版本：**0.1.0，可运行的功能实现**。  
-> 模组 ID：`tradereversal` · 物品 ID：`tradereversal:trade_reversal_brooch`
+> 当前版本：**0.1.1，可运行的功能实现**。<br>
+> 模组 ID：`tradereversal` · 物品 ID：`tradereversal:trade_reversal_brooch`（沿用内部 ID）
+
+> 0.1.1：物品更名为“智者之袍 / Robe of the Wise”，图标改为参考傻子村民服装配色的绿色长袍；悬停说明精简为一句“反转村民交易内容” / “Reverses villager trade contents.”。内部注册 ID 与玩法规则不变。
 
 ![双投入交易取走第一批后，输出栏显示第二批书](docs/screenshots/two-stage-output.png)
 
+![智者之袍的物品提示：名称、body 栏位与单行说明](docs/screenshots/wise-robe-tooltip-zh_cn.png)
+
 ## 功能
 
-- 一件 Curios **胸饰（`body`）**栏饰品：**逆贸胸饰**。本模组为玩家提供标准 `body` 栏位，物品同时加入 `curios:body` 标签。
+- 一件 Curios **胸饰（`body`）**栏长袍：**智者之袍**。图标为参考傻子村民服装配色的绿色长袍，悬停说明只有一句“反转村民交易内容” / “Reverses villager trade contents.”。本模组为玩家提供标准 `body` 栏位，物品同时加入 `curios:body` 标签。
 - 佩戴者在与**普通村民、流浪商人**，以及仍通过原版 `Merchant`／`MerchantOffer` 交易菜单成交的其他模组商人交易时，看到并完成反向交易。
 - 效果按玩家、按菜单生效，不写回商人的原交易表；未佩戴者继续使用原版菜单。卸下或换上饰品后，旧菜单失效，重新打开即按当前佩戴状态显示。
 - 当前服务端的**最终正常交易**是反转依据：原版声望、需求、英雄效果，以及其他模组实际反映在最终交易上的结果和数量调整都包括在内。反向报价不会再次套用同一轮折扣。
 - **单投入交易**：支付原最终结果，获得原最终支付项。
 - **双投入交易**：支付原最终结果，先显示第一项原支付物；**取走第一批即完成一次原交易**（扣款、消耗一次使用次数、给村民经验）；输出栏随后显示第二项。取走第二批不再扣款、不再消耗次数或经验。
 - 原交易的两次支付项都原样保留，包括数量、顺序和**完整数据组件／NBT**。反向支付要求与原结果严格一致，同名不同数据或只差物品 ID 的物品不会被当作付款。
-- 取走第一批后，若关闭界面、取下胸饰、走远、死亡、重连或商人消失，余下已付款产出会保存到玩家的待领取记录，并在可交付时自动进入物品栏（放不下则掉落），不会丢第二批。
+- 取走第一批后，若关闭界面、取下长袍、走远、死亡、重连或商人消失，余下已付款产出会保存到玩家的待领取记录，并在可交付时自动进入物品栏（放不下则掉落），不会丢第二批。
 - 使用 Curios 标准 `body` 栏位，不修改 Curios 的界面布局。
 
 ### 反转示例
@@ -38,11 +42,11 @@ Minecraft **1.21.1** · **NeoForge** · Java 21 · **Curios API** 胸饰栏
 
 ### 刷扫沙漠神殿的可疑的沙子
 
-全局战利品修饰器 `tradereversal:desert_pyramid_brooch` 只匹配战利品表 `minecraft:archaeology/desert_pyramid`（沙漠神殿可疑的沙子），在原有战利品之外以 **10%** 的独立概率额外产出一件胸饰。它不会改原版战利品表，也不会从沙漠水井等其他考古战利品表产出。
+全局战利品修饰器 `tradereversal:desert_pyramid_brooch` 只匹配战利品表 `minecraft:archaeology/desert_pyramid`（沙漠神殿可疑的沙子），在原有战利品之外以 **10%** 的独立概率额外产出一件智者之袍。它不会改原版战利品表，也不会从沙漠水井等其他考古战利品表产出。
 
 ### 与 Artifacts 的联动配方
 
-安装了 **Artifacts** 时，可合成逆贸胸饰。配方沿用皮革胸甲形制，只把正中间一格皮革替换为 `artifacts:villager_hat`：
+安装了 **Artifacts** 时，可合成智者之袍。配方沿用皮革胸甲形制，只把正中间一格皮革替换为 `artifacts:villager_hat`：
 
 ```text
 皮  ·  皮
@@ -91,7 +95,7 @@ Minecraft **1.21.1** · **NeoForge** · Java 21 · **Curios API** 胸饰栏
 .\tools\gradle.cmd runClient --no-daemon -PquickPlayWorld=ReversalManual
 ```
 
-首次构建会下载 Gradle、Minecraft／NeoForge 构件并运行 NeoForm 反编译与重编译，耗时数分钟。运行目录为 `run/`，构建产物在 `build/libs/tradereversal-0.1.0.jar`。
+首次构建会下载 Gradle、Minecraft／NeoForge 构件并运行 NeoForm 反编译与重编译，耗时数分钟。运行目录为 `run/`，构建产物在 `build/libs/tradereversal-0.1.1.jar`。
 
 ## 下载源说明
 
@@ -124,9 +128,10 @@ Minecraft **1.21.1** · **NeoForge** · Java 21 · **Curios API** 胸饰栏
 
 - **JUnit：8 个测试通过，0 失败。** 其中 6 个为反转数量、顺序、大堆叠拆分、完整组件匹配等规则测试；2 个在 NeoForge 数据包加载服务器中确认物品、战利品修饰器类型和 Artifacts 条件配方。
 - **GameTest：6 个通过，0 失败。** 覆盖单投入反转与恢复；双投入最终折扣＋NBT＋两阶段产出；关闭/取下饰品后的第二批交付；切换交易不复制付款；非佩戴者使用原版菜单；5000 次沙漠神殿表采样约 10% 且沙漠水井表不产出。
-- **真实客户端手动验证（含最终构建复核）**：原版风格交易界面出现 `1 绿宝石 ↔ 24 胡萝卜` 与 `附魔书 → 5 绿宝石 / 书`；单投入可连续成交两次且每次只扣 1 绿宝石；从单投入切到双投入后背包只有一个 62 绿宝石付款堆；取走双投入第一批后无需重开界面，输出栏显示第二批书；取走第二批后交易结清。最终物品计数为绿宝石 69（初始 64 + 产出 5）、书 4（初始 3 + 产出 1）。取下胸饰后同一村民恢复原方向显示。移除诊断代码并重新构建后，再次在本机客户端确认两批产出显示正常。验证用开发客户端已停止。
-- **构建**：`clean build runGameTestServer` 成功，产物 `build/libs/tradereversal-0.1.0.jar`；客户端启动日志确认加载 Minecraft 1.21.1、NeoForge 21.1.268、Curios 9.6.1、Artifacts 13.2.5 与本模组。
-- 手动测试用的世界、数据包、截图中间文件位于 `run/`，被 `.gitignore` 忽略；最终截图已复制到 [docs/screenshots/two-stage-output.png](docs/screenshots/two-stage-output.png)。
+- **0.1.1 外观与本地化实机复核**：在开发客户端中确认绿色长袍图标、中文名称“智者之袍”与单行说明“反转村民交易内容”，以及英文名称“Robe of the Wise”与单行说明“Reverses villager trade contents.”；并重走双投入取走第一批后的两阶段界面，更新截图。开发客户端已正常保存退出。
+- **真实客户端手动验证（含最终构建复核）**：原版风格交易界面出现 `1 绿宝石 ↔ 24 胡萝卜` 与 `附魔书 → 5 绿宝石 / 书`；单投入可连续成交两次且每次只扣 1 绿宝石；从单投入切到双投入后背包只有一个 62 绿宝石付款堆；取走双投入第一批后无需重开界面，输出栏显示第二批书；取走第二批后交易结清。最终物品计数为绿宝石 69（初始 64 + 产出 5）、书 4（初始 3 + 产出 1）。取下长袍后同一村民恢复原方向显示。移除诊断代码并重新构建后，再次在本机客户端确认两批产出显示正常。验证用开发客户端已停止。
+- **构建**：`clean build runGameTestServer` 成功，产物 `build/libs/tradereversal-0.1.1.jar`；客户端启动日志确认加载 Minecraft 1.21.1、NeoForge 21.1.268、Curios 9.6.1、Artifacts 13.2.5 与本模组。
+- 手动测试用的世界、数据包、截图中间文件位于 `run/`，被 `.gitignore` 忽略；最终截图已复制到 [docs/screenshots/two-stage-output.png](docs/screenshots/two-stage-output.png)、[docs/screenshots/wise-robe-tooltip-zh_cn.png](docs/screenshots/wise-robe-tooltip-zh_cn.png) 与 [docs/screenshots/wise-robe-tooltip.png](docs/screenshots/wise-robe-tooltip.png)。
 
 ## 已知边界与后续
 

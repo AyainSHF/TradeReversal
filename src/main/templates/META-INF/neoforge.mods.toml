@@ -7,8 +7,8 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-A Curios body accessory that reverses the player's final trades with villagers,
-wandering traders, and other merchants using the vanilla trading flow.
+A green Curios body robe that reverses the player's final trades with villagers
+and wandering traders using the vanilla trading flow.
 '''
 
 [[mixins]]

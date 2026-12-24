@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 
 /**
- * Entry point for the Trade Reversal Brooch mod.
+ * Entry point for the Robe of the Wise mod.
  */
 @Mod(TradeReversalMod.MOD_ID)
 public final class TradeReversalMod {
